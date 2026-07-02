@@ -1,13 +1,18 @@
 import { motion } from 'motion/react';
+import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, TrendingUp, Cpu, Globe } from 'lucide-react';
+import { ArrowLeft, TrendingUp, Cpu, Globe } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { applySeo } from '../utils/seo';
 
 const industryData: Record<string, any> = {
   'fmcg': {
     title: 'FMCG & Consumer Goods',
     subtitle: 'Agility in high-volume, thin-margin environments.',
+    seoTitle: 'AI Training for FMCG Teams | Still Studio',
+    seoDescription:
+      'Enterprise AI training for FMCG leaders focused on demand sensing, trade promotion optimization, and AI-enabled category management.',
     image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1548',
     description: 'In the fast-moving consumer goods sector, the gap between demand forecasting and fulfillment is where margins are won or lost. AI integration allows teams to move from reactive stocking to proactive demand sensing.',
     importance: 'With rising input costs and unpredictable consumer behavior, FMCG leaders must leverage AI to optimize trade promotions, reduce SKU complexity, and automate vendor negotiations.',
@@ -20,6 +25,9 @@ const industryData: Record<string, any> = {
   'supply-chain': {
     title: 'Supply Chain & Logistics',
     subtitle: 'From visibility to automated resilience.',
+    seoTitle: 'Supply Chain AI Upskilling Programs | Still Studio',
+    seoDescription:
+      'AI upskilling for supply chain and logistics teams covering route optimization, predictive operations, and autonomous procurement workflows.',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1548',
     description: 'Global logistics is shifting from "Just-in-Time" to "Just-in-Case." We train leaders to build resilient, AI-powered networks that can heal themselves during disruptions.',
     importance: 'Traditional logistics software is static. AI enables dynamic route optimization, autonomous freight matching, and predictive maintenance for multi-modal networks.',
@@ -32,6 +40,9 @@ const industryData: Record<string, any> = {
   'manufacturing': {
     title: 'Advanced Manufacturing',
     subtitle: 'The intelligent production floor.',
+    seoTitle: 'Manufacturing AI Training for Operations | Still Studio',
+    seoDescription:
+      'Manufacturing-focused AI programs for plant leaders covering predictive maintenance, computer vision quality control, and operational automation.',
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1548',
     description: 'Industry 4.0 has collected data for a decade. We teach your shop-floor managers how to actually use that data to reduce downtime and improve yield via local intelligence.',
     importance: 'Upskilling the manufacturing workforce is critical to bridge the labor gap. AI helps preserve institutional knowledge by digitizing expert operator techniques into machine-callable workflows.',
@@ -46,6 +57,22 @@ const industryData: Record<string, any> = {
 export default function IndustryPage() {
   const { slug } = useParams();
   const data = industryData[slug || 'fmcg'];
+
+  useEffect(() => {
+    if (!data) return;
+
+    const safeSlug = slug || 'fmcg';
+    const canonicalUrl = `https://stillstudio.xyz/industry/${safeSlug}`;
+
+    applySeo({
+      title: data.seoTitle,
+      description: data.seoDescription,
+      canonicalUrl,
+      ogTitle: data.seoTitle,
+      ogDescription: data.seoDescription,
+      ogImage: data.image,
+    });
+  }, [data, slug]);
 
   if (!data) return <div className="p-20 text-center">Industry not found.</div>;
 

@@ -65,6 +65,7 @@ function BarMini({ bars = [55, 72, 48, 88, 63, 94] }: { bars?: number[] }) {
 }
 
 const avatarColors = ['bg-amber-400', 'bg-teal-400', 'bg-rose-400', 'bg-indigo-400'];
+const CAL_LINK = 'https://cal.com/malav399/30min';
 
 /* float animations via inline style keyframes trick — we use tailwind animate + CSS vars */
 const floatVariants = [
@@ -122,7 +123,9 @@ export default function Hero() {
             className="flex flex-wrap gap-3 mb-12"
           >
             <a
-              href="#contact"
+              href={CAL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-primary text-white font-semibold text-sm px-6 py-3 rounded-[10px] hover:opacity-90 transition-opacity group"
             >
               Get Started

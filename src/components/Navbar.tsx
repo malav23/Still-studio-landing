@@ -5,11 +5,12 @@ import { Link } from 'react-router-dom';
 
 const navLinks = [
   { label: 'Home',       href: '/' },
-  { label: 'Services',   href: '#services' },
-  { label: 'Curriculum', href: '#courses' },
-  { label: 'Blog',       href: '#blog' },
-  { label: 'Contact',    href: '#contact' },
+  { label: 'Services',   href: '/#services' },
+  { label: 'Curriculum', href: '/#courses' },
+  { label: 'Blog',       href: '/#blog' },
+  { label: 'Contact',    href: '/#contact' },
 ];
+const CAL_LINK = 'https://cal.com/malav399/30min';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,7 +49,9 @@ export default function Navbar() {
               Accepting new clients
             </div>
             <a
-              href="#contact"
+              href={CAL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-[10px] hover:opacity-90 transition-opacity group"
             >
               Get Started
@@ -98,7 +101,9 @@ export default function Navbar() {
               ))}
             </div>
             <a
-              href="#contact"
+              href={CAL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-primary text-white text-center py-4 rounded-[10px] font-semibold text-sm"
               onClick={() => setMobileOpen(false)}
             >

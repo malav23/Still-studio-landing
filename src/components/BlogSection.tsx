@@ -47,7 +47,7 @@ export default function BlogSection() {
             From Our Knowledge Base
           </h2>
           <a
-            href="#"
+            href="/#blog"
             className="hidden md:inline-flex items-center gap-2 bg-sage text-primary font-semibold text-sm px-5 py-2.5 rounded-[10px] hover:opacity-80 transition-opacity"
           >
             See All Posts <ArrowUpRight size={14} />

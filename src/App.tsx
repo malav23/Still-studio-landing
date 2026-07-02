@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -12,8 +13,24 @@ import CourseCatalogue from './components/CourseCatalogue';
 import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
 import IndustryPage from './pages/IndustryPage';
+import { applySeo } from './utils/seo';
+const CAL_LINK = 'https://cal.com/malav399/30min';
 
 function HomePage() {
+  useEffect(() => {
+    applySeo({
+      title: 'Still Studio | Enterprise AI Training for Operations Teams',
+      description:
+        'Still Studio helps FMCG, manufacturing, and supply chain leaders upskill teams in AI and deploy multi-agent systems for measurable operational outcomes.',
+      canonicalUrl: 'https://stillstudio.xyz/',
+      ogTitle: 'Still Studio | AI Upskilling for Enterprise Operations',
+      ogDescription:
+        'Role-based AI training and autonomous workflow systems designed for enterprise operations leaders.',
+      ogImage:
+        'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    });
+  }, []);
+
   return (
     <main>
       {/* pb-20 creates space for the fixed bottom pill nav */}
@@ -29,7 +46,9 @@ function HomePage() {
           </h3>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="#contact"
+              href={CAL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-primary text-white font-semibold text-sm px-6 py-3 rounded-[10px] hover:opacity-90 transition-opacity"
             >
               Contact Us <ArrowUpRight size={15} />

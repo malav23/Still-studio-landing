@@ -1,10 +1,34 @@
-import { ArrowUpRight, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const links = {
-  Company:   ['About', 'Courses', 'For Teams', 'For Governments', 'Careers'],
-  Resources: ['AI Diagnostics', 'Case Studies', 'Blog', 'Documentation', 'Webinars'],
-  Industries:['FMCG & Consumer', 'Supply Chain', 'Manufacturing', 'Logistics', 'Retail'],
+  Company: [
+    { label: 'About', href: '/#services' },
+    { label: 'Courses', href: '/#courses' },
+    { label: 'For Teams', href: '/#services' },
+    { label: 'For Governments', href: '/#services' },
+    { label: 'Careers', href: 'mailto:hello@still-studio.ai?subject=Careers%20at%20Still%20Studio' },
+  ],
+  Resources: [
+    { label: 'AI Diagnostics', href: '/#services' },
+    { label: 'Case Studies', href: '/#blog' },
+    { label: 'Blog', href: '/#blog' },
+    { label: 'Documentation', href: '/#courses' },
+    { label: 'Webinars', href: 'mailto:hello@still-studio.ai?subject=Webinar%20Request' },
+  ],
+  Industries: [
+    { label: 'FMCG & Consumer', href: '/industry/fmcg' },
+    { label: 'Supply Chain', href: '/industry/supply-chain' },
+    { label: 'Manufacturing', href: '/industry/manufacturing' },
+    { label: 'Logistics', href: '/industry/supply-chain' },
+    { label: 'Retail', href: '/industry/fmcg' },
+  ],
 };
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: 'mailto:hello@still-studio.ai?subject=Privacy%20Policy%20Request' },
+  { label: 'Terms of Service', href: 'mailto:hello@still-studio.ai?subject=Terms%20of%20Service%20Request' },
+  { label: 'Cookie Policy', href: 'mailto:hello@still-studio.ai?subject=Cookie%20Policy%20Request' },
+];
 
 export default function Footer() {
   return (
@@ -30,14 +54,6 @@ export default function Footer() {
               hello@still-studio.ai <ArrowUpRight size={12} />
             </a>
 
-            {/* Socials */}
-            <div className="flex items-center gap-3 mt-5">
-              {[Linkedin, Twitter, Instagram].map((Icon, i) => (
-                <a key={i} href="#" className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center">
-                  <Icon size={13} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {Object.entries(links).map(([heading, items]) => (
@@ -45,8 +61,8 @@ export default function Footer() {
               <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/35 mb-5">{heading}</h4>
               <ul className="flex flex-col gap-3">
                 {items.map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-sm text-white/55 hover:text-white transition-colors">{item}</a>
+                  <li key={item.label}>
+                    <a href={item.href} className="text-sm text-white/55 hover:text-white transition-colors">{item.label}</a>
                   </li>
                 ))}
               </ul>
@@ -58,8 +74,8 @@ export default function Footer() {
         <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <span className="text-[11px] text-white/30">© 2026 Still Studio. Architecting Operational Evolution.</span>
           <div className="flex items-center gap-6">
-            {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map(item => (
-              <a key={item} href="#" className="text-[11px] text-white/30 hover:text-white/60 transition-colors">{item}</a>
+            {legalLinks.map(item => (
+              <a key={item.label} href={item.href} className="text-[11px] text-white/30 hover:text-white/60 transition-colors">{item.label}</a>
             ))}
           </div>
         </div>
